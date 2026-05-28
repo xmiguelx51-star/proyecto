@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dotaciones Industriales Ramirez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <main id="app">
+            <!-- Login Screen -->
+            <section id="login-screen" class="screen active">
+                <div class="card">
+                    <h1 class="brand">Dotaciones Industriales Ramirez</h1>
+                    <p class="subtitle">Inicia sesión para continuar</p>
+                    <input id="email" type="email" placeholder="Correo electrónico" autocomplete="username">
+                    <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password">
+                    <button id="btn-login" class="btn primary">Iniciar sesión</button>
+                    <p class="note">Usuario de prueba: cualquiera (solo prototipo)</p>
+                </div>
+            </section>
+
+            <!-- Main App Screen -->
+            <section id="main-screen" class="screen">
+                <header class="topbar">
+                    <h2 id="screen-title">Inicio</h2>
+                    <button id="btn-logout" class="btn ghost">Cerrar</button>
+                </header>
+
+                <div class="content">
+                    <div id="home-view" class="view active">
+                        <h3>Bienvenido</h3>
+                        <p>Selecciona una categoría abajo para validar opciones.</p>
+                        <div class="cards">
+                            <div class="card small" data-target="overoles">
+                                <img src="overol.svg" alt="Overoles" class="product-card-image">
+                                <span>Overoles</span>
+                            </div>
+                            <div class="card small" data-target="botas">
+                                <img src="bota.svg" alt="Botas" class="product-card-image">
+                                <span>Botas</span>
+                            </div>
+                            <div class="card small" data-target="envios">Envíos</div>
+                        </div>
+                    </div>
+
+                    <div id="overoles-view" class="view">
+                        <h3>Overoles</h3>
+                        <p>Modelos disponibles:</p>
+                        <ul class="list">
+                            <li class="product-item">
+                                <img src="overol.svg" alt="Overol Industrial A" class="product-image">
+                                <div class="product-details">
+                                    <div class="product-title">Overol Industrial A</div>
+                                    <div class="product-meta">Tallas: S, M, L, XL</div>
+                                </div>
+                                <button class="btn add" data-name="Overol Industrial A" data-price="45">Agregar</button>
+                            </li>
+                            <li class="product-item">
+                                <img src="overol.svg" alt="Overol Alta Visibilidad" class="product-image">
+                                <div class="product-details">
+                                    <div class="product-title">Overol Alta Visibilidad</div>
+                                    <div class="product-meta">Tallas: M, L, XL</div>
+                                </div>
+                                <button class="btn add" data-name="Overol Alta Visibilidad" data-price="55">Agregar</button>
+                            </li>
+                        </ul>
+                        <button class="btn" data-back>Volver</button>
+                    </div>
+
+                    <div id="botas-view" class="view">
+                        <h3>Botas</h3>
+                        <img src="bota.svg" alt="Botas industriales" class="product-image centered">
+                        <p>Selecciona talla para validar disponibilidad:</p>
+                        <div class="sizes">
+                            <button class="btn size" data-size="38">38</button>
+                            <button class="btn size" data-size="39">39</button>
+                            <button class="btn size" data-size="40">40</button>
+                            <button class="btn size" data-size="41">41</button>
+                            <button class="btn size" data-size="42">42</button>
+                        </div>
+                        <div id="size-result" class="result"></div>
+                        <button id="add-size-btn" class="btn" style="display:none">Agregar al carrito</button>
+                        <button class="btn" data-back>Volver</button>
+                    </div>
+
+                    <div id="envios-view" class="view">
+                        <h3>Envíos</h3>
+                        <p>Destinos disponibles:</p>
+                        <ul class="list">
+                            <li>Local (2-3 días hábiles) - Gratis</li>
+                            <li>Regional (4-6 días hábiles) - Tarifa variable</li>
+                            <li>Nacional (6-10 días hábiles) - Tarifa variable</li>
+                        </ul>
+                        <button class="btn" data-back>Volver</button>
+                    </div>
+
+                    <div id="cart-view" class="view">
+                        <h3>Carrito</h3>
+                        <div id="cart-list" class="cart-list"></div>
+                        <div id="cart-total" class="result"></div>
+                        <button id="btn-checkout" class="btn primary">Finalizar compra</button>
+                        <button class="btn" data-back>Volver</button>
+                    </div>
+                </div>
+
+                <nav class="bottom-nav">
+                    <button class="nav-btn" data-nav="home">Inicio</button>
+                    <button class="nav-btn" data-nav="overoles">Overoles</button>
+                    <button class="nav-btn" data-nav="botas">Botas</button>
+                    <button class="nav-btn" data-nav="envios">Envíos</button>
+                    <button class="nav-btn" data-nav="cart">Carrito <span id="cart-count" class="badge">0</span></button>
+                </nav>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
